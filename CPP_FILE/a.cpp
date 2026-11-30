@@ -4,5 +4,5 @@ int main(){
     cout<<"give a number: "<<endl;
     int a;
     cin>>a;
-    cout<<a;
+    cout<<"you given "<<a;
 }
