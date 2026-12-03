@@ -11,7 +11,7 @@ for(int i = 0;i < 5;i++){
     }
     if(arr[i] < min){
         min = arr[i];
-        minid = i;
+        minid = i; 
     }
 }
 swap(arr[maxid],arr[minid]);

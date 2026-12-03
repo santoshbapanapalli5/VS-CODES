@@ -21,5 +21,5 @@ int main(){
     int arr[5] = {1,2,3,4,5};
     int sum = sumarr(arr);
     int mul = mularr(arr);
-    cout << sum<<" "<<mul<<endl;
+    cout << sum<<" "<<mul<<endl; 
 }

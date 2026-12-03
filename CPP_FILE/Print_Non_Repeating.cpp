@@ -27,6 +27,6 @@ void printNonRepeating(int arr[], int n) {
 int main(){
     int arr[5] = {2,4,6,2,3};
     printNonRepeating(arr,5);
-    
+     
 
 }
