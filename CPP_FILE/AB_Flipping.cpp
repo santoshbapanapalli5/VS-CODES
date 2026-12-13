@@ -10,7 +10,7 @@ int answer(string s) {
             firstA = i;
         }
         if(s[i] == 'B'){
-            lastB = i;
+            lastB = i;    
         }
     }
 

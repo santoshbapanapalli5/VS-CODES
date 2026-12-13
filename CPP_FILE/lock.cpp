@@ -16,6 +16,6 @@ int main() {
         }
         count += diff;
     }
-    cout << count;
+    cout << count;      
     return 0;
 }
