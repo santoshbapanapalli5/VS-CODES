@@ -1,38 +1,43 @@
 #include <bits/stdc++.h>
 using namespace std;
-int main(){
+int hq[200005];
+int b[200005];
+int main() {
     int t;
     cin>>t;
     while(t--){
-        int length;
-        cin>>length;
-        vector<int> vec(length);
-        int oddcount = 0;
-        int evensum = 0;
-        for(int i = 0;i < length;i++){
-            cin>>vec[i];
-            if(vec[i] % 2 != 0){
-                oddcount++;
-            }
-            else{
-                evensum += vec[i];
+        int n;
+        cin>>n;
+        for(int i = 0; i < n; i++){
+            cin>>hq[i];
+        }
+        bool valid = true;
+        for(int i = 0; i < n - 1; i++){
+            if(abs(hq[i] - hq[i + 1]) > 1){
+                valid = false;
+                break;
             }
         }
-        vector<int> odd(oddcount);
-        for(int j = 0,i = 0;i < length;i++){
-            if(vec[i] % 2 != 0){
-                odd[j] = vec[i];
-                j++;
+        if(!valid){
+            cout<<"-1"<<endl;
+            continue;
+        }
+        int m = 0;
+        for(int i = 0; i < n; i++){
+            if(i == 0 || hq[i] != hq[i - 1]){
+                b[m] = hq[i];
+                m++;
             }
         }
-        sort(odd.begin(),odd.end());
-        int sum = 0;
-        for(int i = 0;i < (oddcount + 1)/2;i++){
-            sum += odd[oddcount - 1 - i];
+        int wv = 0;
+        for(int i = 0;i < m;i++){
+            bool left = (i == 0 || b[i] < b[i - 1]);
+            bool right = (i == m - 1 || b[i] < b[i + 1]);
+            if(left && right){
+                wv++;
+            }
         }
-        if(oddcount >= 1){
-            sum += evensum;
-        }
-        cout<<sum<<endl;
+        cout<<wv<<endl;
     }
+    return 0;
 }
